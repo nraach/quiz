@@ -20,19 +20,35 @@
 }
 
 .answers-questions {
-
-}
-
-.answers-questions {
     margin: 60px 0;
 }
 
+.answers-questions {
+    margin-top: 60px;
+}
+
 .answers-question-options {
-    margin: 40px 0;
+    margin: 40px 0 60px 0;
 }
 
 .back-to-result {
     display: flex;
     justify-content: flex-end;
+}
+
+.true {
+    color: #5fdc33;
+}
+
+.true input[type="radio"] {
+    border: 6px solid #5fdc33;
+}
+
+.wrong {
+    color: #dc3333;
+}
+
+.wrong input[type="radio"] {
+    border: 6px solid #dc3333;
 }
 

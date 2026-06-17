@@ -13,6 +13,7 @@
             checkUserData();
             const url = new URL(location.href);
             const testId = url.searchParams.get("id");
+            sessionStorage.setItem("testId", testId);
             if (testId) {
                 const xhr = new XMLHttpRequest();
                 xhr.open("GET", "http://testologia.site/get-quiz?id=" + testId, false);
@@ -20,6 +21,7 @@
                 if (xhr.status === 200 && xhr.responseText) {
                     try {
                         this.quiz = JSON.parse(xhr.responseText);
+                        console.log(this.quiz);
                     } catch (e) {
                         location.href = "index.html";
                     }
@@ -190,6 +192,8 @@
             const lastName = url.searchParams.get("lastName");
             const email = url.searchParams.get("email");
             const xhr = new XMLHttpRequest();
+            sessionStorage.setItem("userResult", JSON.stringify(this.userResult));
+
             xhr.open("post", "http://testologia.site/pass-quiz?id=" + id, false);
             xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
             xhr.send(JSON.stringify({
@@ -198,7 +202,6 @@
                 email: email,
                 results: this.userResult
             }));
-
             if (xhr.status === 200 && xhr.responseText) {
                 let result = null;
                 try {
